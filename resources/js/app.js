@@ -10,6 +10,12 @@ if (window.Echo) {
 		});
 }
 
+window.Echo
+    .channel('places')
+    .listen('.place.created', (e) => {
+        alert(`Создано новое место хранения: ${e.name}`);
+    });
+
 window.Alpine = Alpine;
 
 Alpine.start();

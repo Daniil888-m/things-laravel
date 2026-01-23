@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Place;
 use Illuminate\Http\Request;
+use App\Events\PlaceCreated;
 
 class PlaceController extends Controller
 {
@@ -20,12 +21,14 @@ class PlaceController extends Controller
 
     public function store(Request $request)
     {
-        Place::create([
+        $place = Place::create([
             'name' => $request->name,
             'description' => $request->description,
             'repair' => $request->has('repair'),
             'work' => $request->has('work'),
         ]);
+
+		event(new PlaceCreated($place));
 
         return redirect()->route('places.index');
     }
