@@ -22,12 +22,16 @@ class PlaceApiController extends Controller
             'work' => ['boolean'],
         ]);
 
-        return Place::create([
+        $place =  Place::create([
             'name' => $data['name'],
             'description' => $data['description'] ?? null,
             'repair' => (bool)($data['repair'] ?? false),
             'work' => (bool)($data['work'] ?? false),
         ]);
+
+		event(new PlaceCreated($place));
+
+		return $place;
     }
 
     public function show(Place $place)
